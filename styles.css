@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light;
+  --cream: #f7f1e4;
+  --paper: #fffaf2;
+  --navy: #112d3b;
+  --red: #b01010;
+  --line: #ded5c6;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0;
+  min-width: 280px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(22px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+}
+.card { width: min(100%, 475px); text-align: center; }
+.brand { padding: 8px 0 17px; }
+.eyebrow {
+  margin: 0 0 20px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  line-height: 1.6;
+}
+.brand-name {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(31px, 8vw, 44px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+.script-label {
+  margin: 18px 0 -3px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(24px, 7vw, 34px);
+  color: var(--red);
+}
+h1 { margin: 0; font-weight: 500; font-size: clamp(25px, 7vw, 33px); letter-spacing: .21em; padding-left: .21em; }
+.star-separator { margin-top: 14px; color: var(--red); font-size: 14px; letter-spacing: .7em; padding-left: .7em; }
+.content {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 25px 2px 22px;
+}
+[hidden] { display: none !important; }
+.icon-circle {
+  width: 49px;
+  height: 49px;
+  margin: 0 auto 13px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--red);
+  font-size: 25px;
+}
+h2 { margin: 0; font-size: 21px; line-height: 1.25; }
+p { line-height: 1.55; }
+.intro { max-width: 375px; margin: 13px auto 18px; font-size: 14px; }
+.steps {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 3px 16px;
+  text-align: left;
+}
+.step { min-height: 75px; display: flex; gap: 12px; align-items: center; }
+.step + .step { border-top: 1px solid var(--line); }
+.step-number {
+  display: inline-grid;
+  flex: 0 0 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+.step p { flex: 1; margin: 11px 0; font-size: 13px; }
+.step-icon { flex: 0 0 23px; text-align: center; font-size: 24px; }
+.hint { margin: 18px auto 13px; max-width: 365px; font-size: 12px; opacity: .82; }
+.button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 8px;
+  font: 700 14px/1.35 Arial, Helvetica, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button-primary { background: var(--red); color: #fff; }
+.button-primary:hover { background: #8d0e0e; }
+.button:focus-visible, .text-link:focus-visible, input:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.copy-feedback { margin: 10px 0 0; min-height: 16px; color: var(--navy); font-size: 12px; font-weight: 700; }
+.manual-copy { margin: 12px 0; text-align: left; }
+.manual-copy label { display: block; font-size: 12px; margin-bottom: 6px; }
+.manual-copy input { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--navy); font-size: 12px; }
+.text-link { display: inline-block; margin-top: 8px; padding: 8px; color: var(--navy); text-decoration: underline; font-size: 12px; }
+.footer { padding-top: 17px; }
+.footer p:first-child { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 15px; }
+.footer p:last-child { margin: 6px 0 0; font-size: 10px; }
+@media (max-width: 350px) {
+  .page { padding-left: 12px; padding-right: 12px; }
+  .steps { padding: 3px 10px; }
+  .step { gap: 8px; }
+  .step p { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
